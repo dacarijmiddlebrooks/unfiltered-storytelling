@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>50,000 Hours · Unfiltered Storytelling</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --teal:#0B1F3F; --gold:#8FC3F5; --gold-deep:#2E5FA8; --green:#0B1F3F; --cream:#F5EEDC;
+  --bg:#ffffff; --surface:#F5EEDC; --ink:#0B1F3F; --muted:#5B6577; --rule:#E3DED2;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#081631; --surface:#132C55; --ink:#F5EEDC; --muted:#B9C6D8; --rule:#24406B; --gold-deep:#8FC3F5; color-scheme:dark; } }
+:root[data-theme="dark"]{ --bg:#081631; --surface:#132C55; --ink:#F5EEDC; --muted:#B9C6D8; --rule:#24406B; --gold-deep:#8FC3F5; color-scheme:dark; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) h2 em{background:none;color:#8FC3F5} :root:not([data-theme="light"]) svg [stroke="#0B1F3F"]{stroke:#8FC3F5} :root:not([data-theme="light"]) svg circle[fill="#0B1F3F"]{fill:#2E5FA8} :root:not([data-theme="light"]) svg marker path{fill:#8FC3F5} }
+:root[data-theme="dark"] h2 em{background:none;color:#8FC3F5} :root[data-theme="dark"] svg [stroke="#0B1F3F"]{stroke:#8FC3F5} :root[data-theme="dark"] svg circle[fill="#0B1F3F"]{fill:#2E5FA8} :root[data-theme="dark"] svg marker path{fill:#8FC3F5}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5;font-size:17px}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px 60px}
+.kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;text-align:center;color:var(--cream);opacity:.9}
+.kicker small{display:block;letter-spacing:.18em;font-size:10px;opacity:.75;margin-top:4px}
+header{background:var(--teal);color:var(--cream);padding:34px 20px 36px;margin:0 -20px}
+header h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(28px,7vw,40px);line-height:1.05;margin:22px 0 10px;letter-spacing:-.01em}
+header h1 em{font-style:italic;font-weight:700;color:var(--gold)}
+header p{margin:0;font-size:17px;color:var(--cream);opacity:.95}
+section{padding:34px 0 6px;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:none}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--gold-deep);margin:0 0 8px}
+h2{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:26px;line-height:1.1;margin:0 0 12px}
+h2 em{font-style:italic;font-weight:700;background:linear-gradient(transparent 58%, var(--gold) 58%, var(--gold) 92%, transparent 92%)}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
+figure{margin:18px 0 6px}
+figure svg{width:100%;height:auto;display:block}
+.stage{margin:14px 0 0;display:grid;gap:10px}
+.stage div{background:var(--surface);border-radius:10px;padding:12px 14px}
+.stage b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:19px;font-weight:700}
+.q{background:var(--surface);border-radius:12px;padding:16px;margin:12px 0}
+.q label{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:22px;margin-bottom:4px}
+.q small{display:block;color:var(--muted);margin-bottom:10px}
+.q textarea{width:100%;min-height:72px;border:1.5px solid var(--rule);border-radius:8px;padding:10px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);resize:vertical}
+.q textarea:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+.saved{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px}
+.help{background:var(--teal);color:var(--cream);margin:0 -20px;padding:30px 20px 34px}
+.help .eyebrow{color:var(--gold)}
+.help h2{color:var(--cream)}
+.help a.btn{display:block;background:var(--cream);color:var(--green);text-decoration:none;font-weight:700;border-radius:999px;padding:14px 18px;margin:10px 0;text-align:center;font-size:17px}
+.help .line{border-top:1px solid rgba(245,238,220,.3);padding-top:14px;margin-top:14px}
+.help .todo{background:rgba(143,195,245,.18);border:1.5px dashed var(--gold);border-radius:10px;padding:12px 14px;font-size:15px}
+.follow a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:var(--ink);background:var(--surface);border-radius:10px;padding:14px 16px;margin:10px 0;font-weight:600}
+.follow a span{color:var(--muted);font-weight:400;font-size:14px}
+.pill{display:inline-block;background:var(--gold);color:var(--green);font-weight:700;border-radius:999px;padding:12px 20px;text-decoration:none;margin-top:6px}
+footer{text-align:center;padding:36px 0 10px;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:22px}
+footer small{display:block;font-family:Inter,sans-serif;font-weight:400;font-size:13px;color:var(--muted);margin-top:6px;letter-spacing:.08em}
+.keep{margin:18px 0 6px}
+.keep p{font-size:14px;color:var(--muted);margin:0 0 10px}
+.keep button{display:block;width:100%;border:none;cursor:pointer;font:inherit;font-weight:700;font-size:17px;border-radius:999px;padding:14px 18px;margin:10px 0;text-align:center}
+.keep .k1{background:var(--teal);color:#F5EEDC}
+.keep .k2{background:var(--gold);color:#0B1F3F}
+@media (prefers-color-scheme:dark){.keep .k1{background:#8FC3F5;color:#0B1F3F}.keep .k2{background:#F5EEDC;color:#0B1F3F}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Unfiltered Storytelling <small>with Dacari Middlebrooks</small></div>
+  <h1>50,000 Hours and the Math <em>Nobody</em> Does</h1>
+  <p>For the people who serve them. A Friday conversation for Southern University faculty and staff. This page is yours to keep.</p>
+</header>
+
+<section>
+  <p class="eyebrow">The math</p>
+  <h2>Forty. Fifty. <em>Twenty five.</em></h2>
+  <p>Forty hours a week. Fifty weeks a year. Twenty five years. That’s 50,000 hours of your one life, and most of us never sit down and do that math. We just keep showing up.</p>
+  <div class="stage">
+    <div><b>40 hours</b>A week, on paper. You already know the real number is higher.</div>
+    <div><b>50 weeks</b>A year, give or take the breaks you didn’t fully take.</div>
+    <div><b>25 years</b>A career. The students change every four. You stay.</div>
+    <div><b>50,000 hours</b>The question isn’t whether the work is good. It’s whether you’re still in it, or just carrying it.</div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Your three answers</p>
+  <h2>Came. Hours. <em>Set down.</em></h2>
+  <p class="muted">You don’t have to hate it to be carrying too much of it. Three lines, for you only. They save on this phone and nobody else sees them.</p>
+  <div class="q"><label for="came">What I came here for</label><small>The reason you took this job, in a sentence. The version before the committees.</small><textarea id="came" placeholder="One line is enough."></textarea></div>
+  <div class="q"><label for="hours">Where my hours actually go</label><small>Not what the title says. What a Tuesday says.</small><textarea id="hours" placeholder="Be honest. It’s just you reading."></textarea></div>
+  <div class="q"><label for="setdown">One thing I’ll set down this semester</label><small>A task, a title, or a story about yourself. It does not have to be the job.</small><textarea id="setdown" placeholder="Name it. Date it."></textarea></div>
+  <div class="saved" id="saved"></div>
+  <div class="keep">
+    <p>Want to keep them? Send them to yourself. Your email or texts open with your answers filled in. Add your own address or number and hit send.</p>
+    <button type="button" class="k1" id="emailMe">Email these to myself</button>
+    <button type="button" class="k2" id="textMe">Text these to myself</button>
+  </div>
+</section>
+
+<section class="help">
+  <p class="eyebrow">If today is the day</p>
+  <h2>You don’t have to carry it alone.</h2>
+  <p>The people who hold everybody else up need somebody too. If you are thinking about hurting yourself, or you are not sure you’re okay, reach out right now. These lines are free, confidential, and open all day and all night.</p>
+  <a class="btn" href="tel:988">Call 988</a>
+  <a class="btn" href="sms:988">Text 988</a>
+  <a class="btn" href="https://988lifeline.org/chat/">Chat at 988lifeline.org</a>
+  <p style="font-size:15px;opacity:.9">988 is the Suicide and Crisis Lifeline. You can also text HOME to 741741 to reach the Crisis Text Line.</p>
+  <div class="line">
+    <p style="margin:0 0 8px"><b>For Southern University faculty and staff</b></p>
+    <p style="font-size:15px;margin:0 0 6px">The SU System partners with BetterMynd for free, confidential online counseling. Human Resources can also walk you through your employee assistance benefits.</p>
+    <p style="font-size:14px;opacity:.9;margin:12px 0 0">Louisiana Mental Health Crisis line: 1 866 310 7977, or text REACHOUT to 741741.</p>
+  </div>
+</section>
+
+<section class="follow">
+  <p class="eyebrow">Keep going</p>
+  <h2>Still becoming, <em>out loud.</em></h2>
+  <p>Every Sunday evening I take one real scene from my life and turn it into something you can use. It’s free. It’s called Undecided Major, because that’s the gap between where you are and where you want to be.</p>
+  <a href="https://dacarij.substack.com">Read Undecided Major on Substack <span>free, every Sunday</span></a>
+  <a href="https://www.instagram.com/dacarij">Instagram @dacarij <span>reels and the carousels</span></a>
+  <a href="https://www.linkedin.com/in/dacarimiddlebrooks">LinkedIn <span>the work side</span></a>
+  <p style="margin-top:18px">Want the whole story? <b>The Depressed Millennial: Surviving Unmet Expectations</b> is where the model behind all of this comes from. Find me before you leave and I’ll sign yours.</p>
+  <a class="pill" href="mailto:dacarimiddlebrooks@gmail.com?subject=Unfiltered%20Storytelling">Bring this to your faculty and staff</a>
+</section>
+
+<footer>On Sundays We Read.<small>UNDECIDED MAJOR · DACARIJ.SUBSTACK.COM</small></footer>
+</div>
+<script>
+(function(){
+  var ids=['came','hours','setdown'], saved=document.getElementById('saved'), key='us-faculty-50000';
+  function load(){ try{ var d=JSON.parse(localStorage.getItem(key)||'{}'); ids.forEach(function(i){ var el=document.getElementById(i); if(el && d[i]) el.value=d[i]; }); }catch(e){} }
+  function save(){ try{ var d={}; ids.forEach(function(i){ d[i]=document.getElementById(i).value; }); localStorage.setItem(key, JSON.stringify(d)); saved.textContent='Saved on this phone.'; }catch(e){ saved.textContent='Could not save on this phone. Screenshot it instead.'; } }
+  load();
+  ids.forEach(function(i){ document.getElementById(i).addEventListener('input', save); });
+  var LABELS=['What I came here for','Where my hours actually go','One thing I will set down this semester'], SUBJ='My 50,000 Hours', FOOT='Unfiltered Storytelling with Dacari Middlebrooks. unfilteredstorytelling.com/faculty';
+  function body(){ return LABELS.map(function(l,n){ var v=(document.getElementById(ids[n]).value||'').trim(); return l+': '+(v||'(left blank)'); }).join('\n\n')+'\n\n'+FOOT; }
+  document.getElementById('emailMe').addEventListener('click',function(){ window.location.href='mailto:?subject='+encodeURIComponent(SUBJ)+'&body='+encodeURIComponent(body()); });
+  document.getElementById('textMe').addEventListener('click',function(){ var ios=/iPad|iPhone|iPod/.test(navigator.userAgent); window.location.href='sms:'+(ios?'&':'?')+'body='+encodeURIComponent(SUBJ+'\n\n'+body()); });
+})();
+</script>
+</body>
+</html>
