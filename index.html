@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unfiltered Storytelling · Sip, Rink, Sign</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --teal:#0B1F3F; --gold:#8FC3F5; --gold-deep:#2E5FA8; --green:#0B1F3F; --cream:#F5EEDC;
+  --bg:#ffffff; --surface:#F5EEDC; --ink:#0B1F3F; --muted:#5B6577; --rule:#E3DED2;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#081631; --surface:#132C55; --ink:#F5EEDC; --muted:#B9C6D8; --rule:#24406B; --gold-deep:#8FC3F5; color-scheme:dark; } }
+:root[data-theme="dark"]{ --bg:#081631; --surface:#132C55; --ink:#F5EEDC; --muted:#B9C6D8; --rule:#24406B; --gold-deep:#8FC3F5; color-scheme:dark; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) h2 em{background:none;color:#8FC3F5} :root:not([data-theme="light"]) svg [stroke="#0B1F3F"]{stroke:#8FC3F5} :root:not([data-theme="light"]) svg circle[fill="#0B1F3F"]{fill:#2E5FA8} :root:not([data-theme="light"]) svg marker path{fill:#8FC3F5} }
+:root[data-theme="dark"] h2 em{background:none;color:#8FC3F5} :root[data-theme="dark"] svg [stroke="#0B1F3F"]{stroke:#8FC3F5} :root[data-theme="dark"] svg circle[fill="#0B1F3F"]{fill:#2E5FA8} :root[data-theme="dark"] svg marker path{fill:#8FC3F5}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5;font-size:17px}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px 60px}
+.kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;text-align:center;color:var(--cream);opacity:.9}
+.kicker small{display:block;letter-spacing:.18em;font-size:10px;opacity:.75;margin-top:4px}
+header{background:var(--teal);color:var(--cream);padding:34px 20px 36px;margin:0 -20px}
+header h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(28px,7vw,40px);line-height:1.05;margin:22px 0 10px;letter-spacing:-.01em}
+header h1 em{font-style:italic;font-weight:700;color:var(--gold)}
+header p{margin:0;font-size:17px;color:var(--cream);opacity:.95}
+section{padding:34px 0 6px;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:none}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--gold-deep);margin:0 0 8px}
+h2{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:26px;line-height:1.1;margin:0 0 12px}
+h2 em{font-style:italic;font-weight:700;background:linear-gradient(transparent 58%, var(--gold) 58%, var(--gold) 92%, transparent 92%)}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
+figure{margin:18px 0 6px}
+figure svg{width:100%;height:auto;display:block}
+.stage{margin:14px 0 0;display:grid;gap:10px}
+.stage div{background:var(--surface);border-radius:10px;padding:12px 14px}
+.stage b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:19px;font-weight:700}
+.q{background:var(--surface);border-radius:12px;padding:16px;margin:12px 0}
+.q label{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:22px;margin-bottom:4px}
+.q small{display:block;color:var(--muted);margin-bottom:10px}
+.q textarea{width:100%;min-height:72px;border:1.5px solid var(--rule);border-radius:8px;padding:10px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);resize:vertical}
+.q textarea:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+.saved{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px}
+.help{background:var(--teal);color:var(--cream);margin:0 -20px;padding:30px 20px 34px}
+.help .eyebrow{color:var(--gold)}
+.help h2{color:var(--cream)}
+.help a.btn{display:block;background:var(--cream);color:var(--green);text-decoration:none;font-weight:700;border-radius:999px;padding:14px 18px;margin:10px 0;text-align:center;font-size:17px}
+.help .line{border-top:1px solid rgba(245,238,220,.3);padding-top:14px;margin-top:14px}
+.help .todo{background:rgba(143,195,245,.18);border:1.5px dashed var(--gold);border-radius:10px;padding:12px 14px;font-size:15px}
+.follow a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:var(--ink);background:var(--surface);border-radius:10px;padding:14px 16px;margin:10px 0;font-weight:600}
+.follow a span{color:var(--muted);font-weight:400;font-size:14px}
+.pill{display:inline-block;background:var(--gold);color:var(--green);font-weight:700;border-radius:999px;padding:12px 20px;text-decoration:none;margin-top:6px}
+footer{text-align:center;padding:36px 0 10px;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:22px}
+footer small{display:block;font-family:Inter,sans-serif;font-weight:400;font-size:13px;color:var(--muted);margin-top:6px;letter-spacing:.08em}
+.keep{margin:18px 0 6px}
+.keep p{font-size:14px;color:var(--muted);margin:0 0 10px}
+.keep button{display:block;width:100%;border:none;cursor:pointer;font:inherit;font-weight:700;font-size:17px;border-radius:999px;padding:14px 18px;margin:10px 0;text-align:center}
+.keep .k1{background:var(--teal);color:#F5EEDC}
+.keep .k2{background:var(--gold);color:#0B1F3F}
+@media (prefers-color-scheme:dark){.keep .k1{background:#8FC3F5;color:#0B1F3F}.keep .k2{background:#F5EEDC;color:#0B1F3F}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Unfiltered Storytelling <small>with Dacari Middlebrooks</small></div>
+  <h1>A Greek Pool Party, Cascade Skating Rink, and a <em>Detour Sign</em> That Stopped It All</h1>
+  <p>Nobody plans on it. You just wake up one day and can’t find the road back. This page is yours to keep.</p>
+</header>
+
+<section>
+  <p class="eyebrow">The model</p>
+  <h2>Surviving <em>unmet</em> expectations</h2>
+  <p>Depression doesn’t show up. It accumulates. This is the loop from the book, and the loop we walked through today. It runs again and again. The work is what makes each lap healthier than the last.</p>
+  <figure>
+    <svg viewBox="0 0 640 520" role="img" aria-label="The Unmet Expectations Model: a loop of four stages, Expectation, Filter, Detour, and Work, around the center Surviving Unmet Expectations">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0B1F3F"/></marker></defs>
+      <circle cx="320" cy="260" r="150" fill="none" stroke="#0B1F3F" stroke-width="3" stroke-dasharray="6 8"/>
+      <path d="M320 110 A150 150 0 0 1 470 260" fill="none" stroke="#0B1F3F" stroke-width="3" marker-end="url(#ar)"/>
+      <path d="M470 260 A150 150 0 0 1 320 410" fill="none" stroke="#0B1F3F" stroke-width="3" marker-end="url(#ar)"/>
+      <path d="M320 410 A150 150 0 0 1 170 260" fill="none" stroke="#0B1F3F" stroke-width="3" marker-end="url(#ar)"/>
+      <path d="M170 260 A150 150 0 0 1 320 110" fill="none" stroke="#0B1F3F" stroke-width="3" marker-end="url(#ar)"/>
+      <g font-family="Playfair Display, Georgia, serif" font-weight="700" fill="#0B1F3F" text-anchor="middle">
+        <rect x="235" y="40" width="170" height="60" rx="12" fill="#F5EEDC" stroke="#0B1F3F" stroke-width="2"/>
+        <text x="320" y="66" font-size="20">Expectation</text>
+        <text x="320" y="88" font-size="12" font-family="Inter, sans-serif" font-weight="500" fill="#5B6577">the story you were handed</text>
+        <rect x="490" y="230" width="140" height="60" rx="12" fill="#F5EEDC" stroke="#0B1F3F" stroke-width="2"/>
+        <text x="560" y="256" font-size="20">Filter</text>
+        <text x="560" y="278" font-size="12" font-family="Inter, sans-serif" font-weight="500" fill="#5B6577">image and silence</text>
+        <rect x="235" y="420" width="170" height="60" rx="12" fill="#8FC3F5" stroke="#2E5FA8" stroke-width="2"/>
+        <text x="320" y="446" font-size="20">Detour</text>
+        <text x="320" y="468" font-size="12" font-family="Inter, sans-serif" font-weight="500" fill="#0B1F3F">the road closes, honesty is left</text>
+        <rect x="10" y="230" width="140" height="60" rx="12" fill="#F5EEDC" stroke="#0B1F3F" stroke-width="2"/>
+        <text x="80" y="256" font-size="20">Work</text>
+        <text x="80" y="278" font-size="12" font-family="Inter, sans-serif" font-weight="500" fill="#5B6577">daily, on purpose</text>
+        <circle cx="320" cy="260" r="78" fill="#0B1F3F"/>
+        <text x="320" y="252" font-size="17" fill="#F5EEDC">Surviving</text>
+        <text x="320" y="274" font-size="14" fill="#F5EEDC" font-family="Inter, sans-serif" font-weight="600">unmet expectations</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="stage">
+    <div><b>Expectation</b>The story you were handed and the one you told yourself about who you were supposed to be by now.</div>
+    <div><b>Filter</b>Catfishing yourself. Running on image and silence so nobody can see the gap.</div>
+    <div><b>Detour</b>The road closes. Honesty becomes the only road left. That is not failure. That is grace.</div>
+    <div><b>Work</b>Mentorship matters. Counseling matters. Self discovery matters. Daily, on purpose, because surviving is a practice, not a finish line.</div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Your three answers</p>
+  <h2>Sip. Rink. <em>Sign.</em></h2>
+  <p class="muted">Write them here. This page holds them for you on this phone. Nobody else sees them.</p>
+  <div class="q"><label for="sip">My sip</label><small>The habit that looks harmless and isn’t. The thing you reach for because everybody else is.</small><textarea id="sip" placeholder="One line is enough."></textarea></div>
+  <div class="q"><label for="rink">My rink</label><small>The place you keep circling to look fine. Smooth on the outside, going nowhere.</small><textarea id="rink" placeholder="One line is enough."></textarea></div>
+  <div class="q"><label for="sign">My sign</label><small>The one person or office you will tell the truth to this week.</small><textarea id="sign" placeholder="A name. A date."></textarea></div>
+  <div class="saved" id="saved"></div>
+  <div class="keep">
+    <p>Want to keep them? Send them to yourself. Your email or texts open with your answers filled in. Add your own address or number and hit send.</p>
+    <button type="button" class="k1" id="emailMe">Email these to myself</button>
+    <button type="button" class="k2" id="textMe">Text these to myself</button>
+  </div>
+</section>
+
+
+<section class="help">
+  <p class="eyebrow">If today is the day</p>
+  <h2>You don’t have to carry it alone.</h2>
+  <p>If you are thinking about hurting yourself, or you are not sure you’re okay, reach out right now. These lines are free, confidential, and open all day and all night.</p>
+  <a class="btn" href="tel:988">Call 988</a>
+  <a class="btn" href="sms:988">Text 988</a>
+  <a class="btn" href="https://988lifeline.org/chat/">Chat at 988lifeline.org</a>
+  <p style="font-size:15px;opacity:.9">988 is the Suicide and Crisis Lifeline. You can also text HOME to 741741 to reach the Crisis Text Line.</p>
+  <div class="line">
+    <p style="margin:0 0 8px"><b>Southern University Counseling Center</b></p>
+    <p style="font-size:15px;margin:0 0 6px">8710 Elton C. Harrison Drive, next to the Health Center. Free and confidential for students. Monday through Friday, 8 a.m. to 5 p.m.</p>
+    <a class="btn" href="tel:2257712480">Call the Counseling Center · 225 771 2480</a>
+    <p style="font-size:15px;margin:10px 0 6px">After hours and weekends, the Center’s 24 hour crisis line through Holistic Behavioral Health:</p>
+    <a class="btn" href="tel:2253689602">24/7 Crisis Line · 225 368 9602</a>
+    <p style="font-size:14px;opacity:.9;margin:12px 0 0">Email counselingcenter@subr.edu. Free online sessions through BetterMynd and peer support through Togetherall, both with your SUS email. Louisiana Mental Health Crisis line: 1 866 310 7977, or text REACHOUT to 741741.</p>
+  </div>
+</section>
+
+<section class="follow">
+  <p class="eyebrow">Keep going</p>
+  <h2>Still becoming, <em>out loud.</em></h2>
+  <p>Every Sunday evening I take one real scene from my life and turn it into something you can use. It’s free. It’s called Undecided Major, because that’s the gap between where you are and where you want to be.</p>
+  <a href="https://dacarij.substack.com">Read Undecided Major on Substack <span>free, every Sunday</span></a>
+  <a href="https://www.instagram.com/dacarij">Instagram @dacarij <span>reels and the carousels</span></a>
+  <a href="https://www.linkedin.com/in/dacarimiddlebrooks">LinkedIn <span>the work side</span></a>
+  <p style="margin-top:18px">Want the whole story? <b>The Depressed Millennial: Surviving Unmet Expectations</b> is the book this talk came from. Find me at the tables and I’ll sign yours.</p>
+  <a class="pill" href="mailto:dacarimiddlebrooks@gmail.com?subject=Unfiltered%20Storytelling">Bring this talk to your campus</a>
+</section>
+
+<footer>On Sundays We Read.<small>UNDECIDED MAJOR · DACARIJ.SUBSTACK.COM</small></footer>
+</div>
+<script>
+(function(){
+  var ids=['sip','rink','sign'], saved=document.getElementById('saved'), key='us-sip-rink-sign';
+  function load(){ try{ var d=JSON.parse(localStorage.getItem(key)||'{}'); ids.forEach(function(i){ var el=document.getElementById(i); if(el && d[i]) el.value=d[i]; }); }catch(e){} }
+  function save(){ try{ var d={}; ids.forEach(function(i){ d[i]=document.getElementById(i).value; }); localStorage.setItem(key, JSON.stringify(d)); saved.textContent='Saved on this phone.'; }catch(e){ saved.textContent='Could not save on this phone. Screenshot it instead.'; } }
+  load();
+  ids.forEach(function(i){ document.getElementById(i).addEventListener('input', save); });
+  var LABELS=['My sip','My rink','My sign'], SUBJ='My Sip. Rink. Sign.', FOOT='Unfiltered Storytelling with Dacari Middlebrooks. unfilteredstorytelling.com';
+  function body(){ return LABELS.map(function(l,n){ var v=(document.getElementById(ids[n]).value||'').trim(); return l+': '+(v||'(left blank)'); }).join('\n\n')+'\n\n'+FOOT; }
+  document.getElementById('emailMe').addEventListener('click',function(){ window.location.href='mailto:?subject='+encodeURIComponent(SUBJ)+'&body='+encodeURIComponent(body()); });
+  document.getElementById('textMe').addEventListener('click',function(){ var ios=/iPad|iPhone|iPod/.test(navigator.userAgent); window.location.href='sms:'+(ios?'&':'?')+'body='+encodeURIComponent(SUBJ+'\n\n'+body()); });
+})();
+</script>
+</body>
+</html>
